@@ -12,9 +12,14 @@ const executionRoutes = require("./routes/executionRoutes");
 const fileRoutes = require("./routes/fileRoutes");
 
 // Middleware
-app.use(cors());
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    credentials: true,
+  })
+);
 app.use(express.json());
-app.use("/api/files", fileRoutes);
+
 
 // Test Route
 app.get("/", (req, res) => {

@@ -20,10 +20,10 @@ const server = http.createServer(app);
 
 // Create Socket.IO Server
 const io = new Server(server, {
-  cors: {
-    origin: "http://localhost:5173",
-    methods: ["GET", "POST"],
-  },
+ cors: {
+  origin: process.env.CLIENT_URL || "http://localhost:5173",
+  methods: ["GET", "POST"],
+},
 });
 
 // Load Socket Logic

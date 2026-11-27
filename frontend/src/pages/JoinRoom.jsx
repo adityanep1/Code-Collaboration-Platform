@@ -12,7 +12,7 @@ const JoinRoom = () => {
     try {
       const token = localStorage.getItem("token");
 
-      const response = await api.post(
+      await api.post(
         "/rooms/join",
         {
           roomCode,
