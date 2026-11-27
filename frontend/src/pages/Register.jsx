@@ -1,8 +1,11 @@
 import { useState } from "react";
 import Input from "../components/Input";
 import api from "../services/api";
+import { Link, useNavigate } from "react-router-dom";
 
 const Register = () => {
+  const navigate = useNavigate();
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -20,24 +23,19 @@ const Register = () => {
   // Handle register button click
   const handleSubmit = async () => {
     try {
-      const response = await api.post("/auth/register", formData);
+  const response = await api.post("/auth/register", formData);
 
-      console.log(response.data);
+  console.log(response.data);
 
-      alert("✅ Registration Successful!");
+  alert("Registration Successful! Please login.");
 
-      // Clear the form
-      setFormData({
-        name: "",
-        email: "",
-        password: "",
-      });
+  navigate("/login");
 
-    } catch (error) {
-      console.log(error.response?.data);
+} catch (error) {
+  console.log(error.response?.data);
 
-      alert(error.response?.data?.message || "Something went wrong!");
-    }
+  alert(error.response?.data?.message || "Something went wrong!");
+}
   };
 
   console.log(formData);
@@ -81,6 +79,13 @@ const Register = () => {
           >
             Register
           </button>
+
+          <p className="text-center text-sm mt-4">
+  Already have an account?{" "}
+  <Link to="/login" className="text-blue-600 font-semibold">
+    Login
+  </Link>
+</p>
 
         </div>
 
