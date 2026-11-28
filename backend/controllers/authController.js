@@ -126,4 +126,56 @@ return res.status(200).json({
   }
 };
 
-module.exports = { register, login };
+
+const demoLogin = async (req, res) => {
+  try {
+    const demoEmail = "demo@codecollab.app";
+
+    let user = await User.findOne({ email: demoEmail });
+
+    // Create demo user if it does not exist
+    if (!user) {
+      const randomPassword = require("crypto").randomBytes(32).toString("hex");
+      const hashedPassword = await bcrypt.hash(randomPassword, 10);
+
+      user = await User.create({
+        name: "CodeCollab Demo",
+        email: demoEmail,
+        password: hashedPassword,
+      });
+    }
+
+    const token = jwt.sign(
+      {
+        id: user._id,
+        email: user.email,
+      },
+      process.env.JWT_SECRET,
+      {
+        expiresIn: "7d",
+      }
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Demo access successful.",
+      token,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+      },
+    });
+
+  } catch (error) {
+    console.error("Demo Login Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to start demo session.",
+    });
+  }
+};
+
+
+module.exports = { register, login, demoLogin };

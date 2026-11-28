@@ -1,7 +1,31 @@
 
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import api from "../services/api";
 
 const Landing = () => {
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
+
+  const handleDemoLogin = async () => {
+    try {
+      setLoading(true);
+
+      const response = await api.post("/auth/demo");
+
+      localStorage.setItem("token", response.data.token);
+      localStorage.setItem("user", JSON.stringify(response.data.user));
+
+      navigate("/dashboard");
+
+    } catch (error) {
+      console.error("Demo Login Error:", error);
+      alert(error.response?.data?.message || "Unable to start demo.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-gray-950 text-white px-6">
 
@@ -11,6 +35,18 @@ const Landing = () => {
 
       <p className="text-gray-400 text-center text-lg mb-8">
         Code together. Build together. Collaborate in real time.
+      </p>
+
+      <button
+        onClick={handleDemoLogin}
+        disabled={loading}
+        className="bg-purple-600 hover:bg-purple-700 disabled:opacity-50 px-10 py-3 rounded-lg font-semibold mb-5"
+      >
+        {loading ? "Starting Demo..." : "Try Demo"}
+      </button>
+
+      <p className="text-gray-400 mb-4">
+        Or continue with your account
       </p>
 
       <div className="flex gap-4">
